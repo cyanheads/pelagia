@@ -16,7 +16,7 @@
     "type": "git",
     "url": "git+https://github.com/cyanheads/pelagia.git"
   },
-  "homepage": "https://github.com/cyanheads/pelagia#readme",
+  "homepage": "https://pelagia.caseyjhand.com/",
   "bugs": {
     "url": "https://github.com/cyanheads/pelagia/issues"
   },
@@ -24,10 +24,12 @@
     "bun": ">=1.4.5",
     "node": ">=26.14.0"
   },
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
     "build": "bun run scripts/build.ts",
-    "preview": "vite preview --host 127.0.0.1",
+    "preview": "wrangler dev --local --ip 127.0.0.1",
+    "deploy": "bun run check && bun run build && wrangler deploy",
     "test": "vitest run",
     "check": "tsc --noEmit && biome check . && vitest run && bun run changelog:check",
     "changelog:build": "bun run scripts/build-changelog.ts",
@@ -41,6 +43,7 @@
     "@types/node": "^26.6.5",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "4.171.1"
   }
 }
