@@ -1,6 +1,7 @@
 /** src/main.ts — browser events and the requestAnimationFrame clock. */
 import { Motion, type Species, species } from './ocean/motion';
 import { renderer } from './ocean/render';
+import { Resolution } from './ocean/resolution';
 import { instrument } from './sound/instrument';
 
 function element<T extends HTMLElement = HTMLElement>(selector: string) {
@@ -72,6 +73,7 @@ function oceanContext() {
 }
 
 const gl = oceanContext();
+const resolution = new Resolution();
 let draw = renderer(gl, motion);
 let previous = 0;
 let frameId = 0;
@@ -82,7 +84,10 @@ function frame(now: number) {
   const dt = previous ? (now - previous) / 1000 : 0;
   previous = now;
   const moving = !paused || motion.holding || motion.wave[2] < 2.25;
-  if (moving) motion.step(dt, pointer !== null);
+  if (moving) {
+    if (!paused && resolution.sample(dt)) resizeBuffer();
+    motion.step(dt, pointer !== null);
+  }
   if (moving || dirty) {
     draw();
     dirty = false;
@@ -92,10 +97,15 @@ function frame(now: number) {
 function requestFrame() {
   if (!frameId && !document.hidden && !gl.isContextLost()) frameId = requestAnimationFrame(frame);
 }
-function resize() {
-  const scale = Math.min(devicePixelRatio, 2, Math.sqrt(3500000 / (innerWidth * innerHeight)));
+function resizeBuffer() {
+  const scale =
+    resolution.scale *
+    Math.min(devicePixelRatio, 2, Math.sqrt(3500000 / (innerWidth * innerHeight)));
   canvas.width = Math.max(1, Math.round(innerWidth * scale));
   canvas.height = Math.max(1, Math.round(innerHeight * scale));
+}
+function resize() {
+  resizeBuffer();
   motion.resize(innerWidth, innerHeight);
   dirty = true;
   requestFrame();
@@ -125,6 +135,7 @@ canvas.addEventListener('webglcontextlost', (event) => {
 });
 canvas.addEventListener('webglcontextrestored', () => {
   notify('');
+  previous = 0;
   draw = renderer(gl, motion);
   resize();
 });
