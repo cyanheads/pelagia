@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#b7f5ff" stroke-width="1.2">
+  <title>Pelagia</title>
+  <circle cx="20" cy="20" r="17"/>
+  <ellipse cx="20" cy="20" rx="9" ry="17" transform="rotate(35 20 20)"/>
+  <ellipse cx="20" cy="20" rx="9" ry="17" transform="rotate(-35 20 20)"/>
+  <path fill="#dfffff" stroke="none" d="M20 10Q20 20 28 20Q20 20 20 30Q20 20 12 20Q20 20 20 10"/>
+</svg>

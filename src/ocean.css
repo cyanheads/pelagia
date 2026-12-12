@@ -1,0 +1,466 @@
+/* src/ocean.css — the frame around the water. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2")
+    format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  color: #f1fbff;
+  --aqua: #9aeaff;
+  --side: max(4.3vw, 24px, env(safe-area-inset-left));
+  --foot: max(5.8vh, 29px, calc(15px + env(safe-area-inset-bottom)));
+  background: #03101d;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+canvas,
+main {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+canvas:active {
+  cursor: grabbing;
+}
+main {
+  pointer-events: none;
+  transition: opacity 0.55s;
+  background:
+    radial-gradient(ellipse 36% 35% at 9% 91%, #010b1890, transparent),
+    linear-gradient(0deg, #00081375, transparent 21%, transparent 87%, #01071836);
+}
+main[inert] {
+  opacity: 0;
+}
+header,
+nav,
+.brand,
+.browse,
+.eyebrow,
+.hint,
+aside,
+.steps,
+button {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  left: var(--side);
+  right: var(--side);
+  top: max(4.7vh, 22px, env(safe-area-inset-top));
+  justify-content: space-between;
+}
+.brand {
+  gap: 14px;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+}
+.brand img {
+  width: 39px;
+}
+button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  font: inherit;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    background 0.3s,
+    transform 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none;
+}
+form button {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+button:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+button:active {
+  transform: scale(0.91);
+}
+svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+nav,
+aside {
+  gap: 6px;
+}
+#sound,
+#pause {
+  width: auto;
+  height: 40px;
+  padding: 0 19px;
+  border-radius: 30px;
+  border: 1px solid #caeeff50;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  gap: 12px;
+}
+#sound {
+  margin-right: 12px;
+  min-width: 132px;
+}
+.waveform {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  gap: 2px;
+}
+.waveform i {
+  width: 1.4px;
+  height: 4px;
+  background: var(--aqua);
+  border-radius: 2px;
+}
+[aria-pressed="true"] i {
+  animation: level 1s ease-in-out infinite alternate;
+}
+.waveform i:nth-child(2),
+.waveform i:nth-child(6) {
+  height: 9px;
+  animation-delay: -0.4s;
+}
+.waveform i:nth-child(3) {
+  height: 16px;
+  animation-delay: -1s;
+}
+.waveform i:nth-child(4) {
+  height: 8px;
+  animation-delay: -0.2s;
+}
+.waveform i:nth-child(5) {
+  height: 13px;
+  animation-delay: -0.6s;
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.36);
+  }
+  to {
+    transform: scaleY(1.4);
+  }
+}
+section {
+  position: absolute;
+  left: var(--side);
+  bottom: var(--foot);
+  text-shadow: 0 2px 25px #0008;
+}
+.eyebrow {
+  text-transform: uppercase;
+  color: var(--aqua);
+  letter-spacing: 0.23em;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.glint {
+  width: 14px;
+  height: 14px;
+  background: var(--aqua);
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 38%);
+}
+.slash,
+#count {
+  opacity: 0.64;
+}
+h1,
+h2 {
+  font:
+    500 clamp(60px, 6.1vw, 110px) / 1 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 12px 0 28px -0.04em;
+}
+.browse {
+  gap: 12px;
+}
+.browse > button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #caeeff68;
+}
+.steps {
+  margin-left: 12px;
+}
+.steps button {
+  width: 29px;
+  border-radius: 4px;
+}
+.steps button:before {
+  content: "";
+  background: #bddce74a;
+  height: 2px;
+  width: 22px;
+  border-radius: 2px;
+  transition: background 0.4s;
+}
+.steps button[aria-current="true"]:before {
+  background: var(--aqua);
+  box-shadow: 0 0 9px #97e8fc66;
+}
+.hint {
+  position: absolute;
+  bottom: calc(var(--foot) + 12px);
+  right: calc(var(--side) + 132px);
+  gap: 12px;
+  font-size: 13px;
+  color: #dbedf1e8;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px #010913;
+}
+.hint::after {
+  content: "";
+  width: 1px;
+  height: 19px;
+  background: #badcea46;
+  margin-left: 17px;
+}
+.hint svg {
+  width: 18px;
+  color: var(--aqua);
+}
+.hint b {
+  width: 3px;
+  height: 3px;
+  background: var(--aqua);
+  border-radius: 50%;
+}
+.touch {
+  display: none;
+}
+aside,
+#show {
+  position: absolute;
+  bottom: var(--foot);
+  right: var(--side);
+}
+#show {
+  opacity: 0.24;
+}
+#show:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+dialog {
+  padding: 36px;
+  border: 1px solid #ceeeff38;
+  background: #03121ed9;
+  color: #f1fbff;
+  backdrop-filter: blur(28px);
+  border-radius: 22px;
+  width: min(420px, 90vw);
+}
+dialog::backdrop {
+  background: #00081662;
+}
+h2 {
+  font-size: 42px;
+  margin: 20px 0 16px;
+}
+p,
+dl {
+  color: #c0d5dd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: 1px solid #ceeeff38;
+  padding-block: 18px 8px;
+  margin-top: 24px;
+  row-gap: 6px;
+}
+dd {
+  color: var(--aqua);
+  text-align: right;
+}
+#full-key[hidden] + dd {
+  display: none;
+}
+#notice,
+noscript {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: #05121fdd;
+  text-align: center;
+  pointer-events: none;
+}
+#notice:empty {
+  display: none;
+}
+@media (hover: hover) {
+  button:hover,
+  #pause:hover,
+  #sound:hover {
+    color: var(--aqua);
+    border-color: var(--aqua);
+    background: #9eefff15;
+  }
+  .steps button:hover:before {
+    background: white;
+  }
+}
+@media (pointer: coarse) {
+  .move,
+  .hint svg {
+    display: none;
+  }
+  .touch {
+    display: inline;
+  }
+}
+@media (max-width: 900px) {
+  .hint {
+    bottom: calc(var(--foot) + 67px);
+    right: var(--side);
+  }
+  .hint::after {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  main {
+    background: linear-gradient(
+      0deg,
+      #000813ec,
+      #000813a6 22%,
+      transparent 43%,
+      transparent 87%,
+      #01071836
+    );
+  }
+  .brand {
+    font-size: 12px;
+    gap: 9px;
+    letter-spacing: 0.26em;
+  }
+  .brand img {
+    width: 30px;
+  }
+  nav,
+  aside {
+    gap: 0;
+  }
+  #sound {
+    min-width: 40px;
+    margin: 0;
+    padding: 0 10px;
+  }
+  #sound-label {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  header {
+    right: calc(var(--side) - 10px);
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 7px;
+  }
+  h1 {
+    font-size: clamp(50px, 14vw, 76px);
+    margin: 8px 0 18px;
+  }
+  .browse {
+    gap: 9px;
+  }
+  .browse > button {
+    width: 44px;
+    height: 44px;
+  }
+  .steps {
+    margin-left: 2px;
+  }
+  .steps button {
+    width: clamp(19px, 6.4vw, 30px);
+  }
+  .steps button:before {
+    width: 73%;
+  }
+  .hint {
+    bottom: var(--foot);
+    left: var(--side);
+    font-size: 12px;
+    gap: 9px;
+  }
+  section,
+  aside {
+    bottom: calc(var(--foot) + 43px);
+  }
+  aside {
+    right: calc(var(--side) - 9px);
+  }
+  dialog {
+    padding: 30px 25px;
+  }
+}
+@media (max-height: 540px) {
+  .hint {
+    display: none;
+  }
+  section,
+  aside {
+    bottom: 18px;
+  }
+  h1 {
+    font-size: 46px;
+    margin: 4px 0 9px;
+  }
+  header {
+    top: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  [aria-pressed="true"] i {
+    transition: none;
+    animation: none;
+  }
+}

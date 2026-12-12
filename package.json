@@ -1,0 +1,46 @@
+{
+  "name": "pelagia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Guide a bioluminescent jellyfish through a WebGL ocean and play its tentacles with Web Audio.",
+  "keywords": [
+    "jellyfish",
+    "webgl",
+    "web-audio",
+    "generative-art"
+  ],
+  "author": "Casey Hand <casey@caseyjhand.com>",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyanheads/pelagia.git"
+  },
+  "homepage": "https://github.com/cyanheads/pelagia#readme",
+  "bugs": {
+    "url": "https://github.com/cyanheads/pelagia/issues"
+  },
+  "engines": {
+    "bun": ">=1.4.5",
+    "node": ">=26.14.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
+    "build": "bun run scripts/build.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "check": "tsc --noEmit && biome check . && vitest run && bun run changelog:check",
+    "changelog:build": "bun run scripts/build-changelog.ts",
+    "changelog:check": "bun run scripts/build-changelog.ts --check"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@types/node": "^26.6.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

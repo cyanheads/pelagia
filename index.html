@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Pelagia — Moonveil</title>
+    <meta name="theme-color" content="#03101d" />
+    <meta name="description" content="Guide a bioluminescent jellyfish through a WebGL ocean and play its tentacles with Web Audio." />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./src/ocean.css" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <canvas aria-label="A swimming jellyfish. Move to guide it, then hold and release to bloom. Space plays a pulse."></canvas>
+    <main>
+      <header>
+        <div class="brand"><img src="./mark.svg" alt="" />Pelagia</div>
+        <nav aria-label="Experience">
+          <button type="button" id="sound" aria-pressed="false" title="Toggle sound (M)">
+            <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="sound-label">Sound off</span>
+          </button>
+          <button type="button" id="info" aria-label="About and controls" title="About and controls">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-width="1.8"/></svg>
+          </button>
+          <button type="button" id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen (F)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </button>
+        </nav>
+      </header>
+      <section aria-label="Lifeform">
+        <div class="eyebrow"><span class="glint"></span>Lifeform <span id="current">01</span><span class="slash">/</span><span id="count">04</span></div>
+        <h1 aria-live="polite">Moonveil</h1>
+        <div class="browse">
+          <button type="button" id="prev" aria-label="Previous lifeform" title="Previous (←)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" id="next" aria-label="Next lifeform" title="Next (→)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div class="steps"></div>
+        </div>
+      </section>
+      <div class="hint">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 7v3"/></svg>
+        <span class="move">Move to guide</span><span class="touch">Drag to guide</span><b></b>Hold to bloom
+      </div>
+      <aside>
+        <button type="button" id="save" aria-label="Save a still" title="Save a still (S)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.7h3l1.9-2.6h6.2L17 6.7h3A2 2 0 0 1 22 9v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9A2 2 0 0 1 4 6.7Z"/><circle cx="12" cy="13" r="4.2"/></svg>
+        </button>
+        <button type="button" id="hide" aria-label="Hide controls" title="Hide controls (H)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </aside>
+    </main>
+    <button type="button" id="show" hidden aria-label="Show controls" title="Show controls (H)">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM4 4l16 16"/></svg>
+    </button>
+    <dialog aria-labelledby="about-title">
+      <form method="dialog"><button type="submit" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+      <div class="eyebrow"><span class="glint"></span> Pelagia</div>
+      <h2 id="about-title">Play the current</h2>
+      <p>Guide the bell with your cursor or finger. Hold to draw light in. Let go to send a wave through the tentacles.</p>
+      <p>Turn on sound to hear each lifeform’s chord. Move higher for brighter notes. A longer hold releases more of them.</p>
+      <dl>
+        <dt>Change lifeform</dt><dd>← &nbsp; →</dd>
+        <dt>Bloom</dt><dd>Space</dd>
+        <dt>Sound</dt><dd>M</dd>
+        <dt>Save still</dt><dd>S</dd>
+        <dt>Hide controls</dt><dd>H</dd>
+        <dt id="full-key">Fullscreen</dt><dd>F</dd>
+      </dl>
+      <button type="button" id="pause">Pause motion</button>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <noscript>Enable JavaScript to swim in Pelagia.</noscript>
+  </body>
+</html>
