@@ -4,7 +4,7 @@
 </div>
 
 > [!NOTE]
-> **Developer note** — Pelagia is a one-shot experiment with OpenAI Codex (GPT-6). A single prompt asked for the most “magical” and futuristic visual a browser could show. Codex chose a jellyfish and built the whole instrument in about 20 minutes, including the WebGL shaders, swimming motion, synthesized audio, interface, tests and docs. No human edits or feedback went into the [original build](https://github.com/cyanheads/pelagia/tree/09aae8c3e8f0f1fd82ea452379028421906f3ea2).
+> **Developer note** — Pelagia is a one-shot experiment with GPT-6.3 Astra : Extra High. A single prompt asked for the most “magical” and futuristic visual a browser could show. The model chose a jellyfish and built the whole instrument in about 20 minutes, including the WebGL shaders, swimming motion, synthesized audio, interface, tests and docs. No human edits or feedback went into the [original build](https://github.com/cyanheads/pelagia/tree/09aae8c3e8f0f1fd82ea452379028421906f3ea2).
 
 ---
 
