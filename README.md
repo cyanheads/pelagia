@@ -1,6 +1,7 @@
 <div align="center">
-  <h1>pelagia</h1>
+  <h1>Pelagia</h1>
   <p><b>Guide a bioluminescent jellyfish through a WebGL ocean and play its tentacles with Web Audio.</b></p>
+  <p><a href="https://pelagia.caseyjhand.com/"><strong>Play at pelagia.caseyjhand.com ↗</strong></a></p>
 </div>
 
 > [!NOTE]
@@ -8,7 +9,7 @@
 
 ---
 
-![Moonveil with a translucent blue bell and glowing filaments](./preview.png)
+[![Moonveil with a translucent blue bell and glowing filaments](./preview.png)](https://pelagia.caseyjhand.com/)
 
 ## Play
 
@@ -29,14 +30,23 @@ Sound starts off. With reduced motion enabled, the water starts still. A deliber
 
 ## Run
 
-Use a browser with WebGL 2. From a checkout with Bun and Node installed, run `bun install --frozen-lockfile` followed by `bun run build`. Open `dist/index.html` directly. The file includes the shaders, font and synthesizer and works offline.
+Open [pelagia.caseyjhand.com](https://pelagia.caseyjhand.com/) in a browser with WebGL 2. The browser synthesizes all sound locally. It never requests microphone access.
+
+To build a copy with Bun 1.4.5 and Node 26.14.0, run the following from a checkout.
+
+```sh
+bun install --frozen-lockfile
+bun run build
+```
+
+Open `dist/index.html` directly. The file includes the shaders, font and synthesizer and works offline.
 
 | Command | Result |
 |:---|:---|
 | `bun run dev` | Local development at [127.0.0.1:5183](http://127.0.0.1:5183/) |
-| `bun run check` | Strict TypeScript, Biome, motion tests and changelog consistency |
-| `bun run build` | Standalone HTML |
-| `bun run preview` | Serve the build on loopback |
+| `bun run check` | Strict TypeScript, Biome, motion and resolution tests, and changelog consistency |
+| `bun run build` | Standalone HTML, sharing image and Cloudflare headers in `dist/` |
+| `bun run preview` | Serve the built site locally with Wrangler and the production headers |
 
 ## How it moves
 
@@ -46,8 +56,15 @@ Each strand samples older positions of the bell as it gets farther from the rim.
 |:---|:---|
 | `index.html`, `src/main.ts`, `src/ocean.css` | Controls, animation clock and browser events |
 | `src/ocean/` | Motion, WebGL draws and GLSL shaders |
+| `src/ocean/resolution.ts` | Adjusts canvas resolution when frames slow down and restores detail as the GPU catches up |
 | `src/sound/` | Oscillators, panning and stereo reverb |
-| `tests/ocean/` | Gesture and motion tests |
+| `tests/ocean/` | Gesture, motion and adaptive resolution tests |
 | `scripts/` | Standalone build and changelog generator |
+
+## Hosting
+
+Pelagia runs on Cloudflare Workers Static Assets. The build hashes the inline script and stylesheet for the Content Security Policy. Rebuild after editing the page so the hashes stay in sync.
+
+For a fork, change the Worker name and custom domain in [wrangler.jsonc](./wrangler.jsonc) and update the URLs in [index.html](./index.html) and [package.json](./package.json). Authenticate with Wrangler, then run `bun run deploy` to check, rebuild and upload the site. Pushing to GitHub alone leaves the live site unchanged.
 
 See [CLAUDE.md](./CLAUDE.md) for editing and verification, and [CHANGELOG.md](./CHANGELOG.md) for releases. Cormorant Garamond is bundled under the SIL Open Font License 1.1.
