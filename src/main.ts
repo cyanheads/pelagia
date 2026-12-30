@@ -53,6 +53,10 @@ async function toggleSound() {
         song.swell(motion.holding);
         song.tune(motion.kind.hz);
       }
+    } else {
+      // Fade out before stopping the oscillators and reverb. Sound may be back on by then.
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      if (!audible) await audio.suspend();
     }
   } catch {
     indicateSound(false);
@@ -271,6 +275,7 @@ async function fullscreen() {
 }
 full.onclick = fullscreen;
 function save() {
+  if (gl.isContextLost()) return;
   const name = motion.kind.name;
   draw();
   canvas.toBlob((blob) => {
@@ -287,6 +292,10 @@ function save() {
 }
 element('#save').onclick = save;
 
+// A clicked button would keep focus and take the next Space press meant for the bell.
+window.onmousedown = (event) => {
+  if (event.target instanceof Element && event.target.closest('button')) event.preventDefault();
+};
 window.onkeydown = async (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey || dialog.open || event.repeat) return;
   switch (event.key.toLowerCase()) {
