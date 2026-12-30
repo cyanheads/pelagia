@@ -32,7 +32,7 @@ Sound starts off. With reduced motion enabled, the water starts still. A deliber
 
 Open [pelagia.caseyjhand.com](https://pelagia.caseyjhand.com/) in a browser with WebGL 2. The browser synthesizes all sound locally. It never requests microphone access.
 
-To build a copy with Bun 1.4.5 and Node 26.14.0, run the following from a checkout.
+To build a copy with Bun 1.5.0 and Node 26.15.1, run the following from a checkout.
 
 ```sh
 bun install --frozen-lockfile
