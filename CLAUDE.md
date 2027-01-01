@@ -1,5 +1,11 @@
 # pelagia
 
+**Visibility:** public
+**GitHub Issues:** yes — run `gh issue list` before starting; file what you don't fix
+**Releases:** yes — version bump, dated changelog, annotated tag, GitHub Release
+**Gate:** `bun run check`
+**Ships to:** pelagia.caseyjhand.com, with `bun run deploy`, only on request
+
 Interactive jellyfish rendered by WebGL 2 at [pelagia.caseyjhand.com](https://pelagia.caseyjhand.com/). The browser runs the whole instrument. See [README.md](README.md) for controls.
 
 ## Stack and gate
